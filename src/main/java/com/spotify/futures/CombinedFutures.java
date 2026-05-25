@@ -25,29 +25,21 @@ import java.util.concurrent.CompletionStage;
 
 public final class CombinedFutures {
 
-  private static final Object NULL_PLACEHOLDER = new Object();
+    private static final Object NULL_PLACEHOLDER = new Object();
 
-  private final IdentityHashMap<CompletionStage<?>, Object> map = new IdentityHashMap<>();
+    private final IdentityHashMap<CompletionStage<?>, Object> map = new IdentityHashMap<>();
 
-  CombinedFutures(List<? extends CompletionStage<?>> stages) {
-    for (final CompletionStage<?> stage : stages) {
-      Object value = stage.toCompletableFuture().join();
-      if (value == null) {
-        value = NULL_PLACEHOLDER;
-      }
-      map.put(stage, value);
+    CombinedFutures(List<? extends CompletionStage<?>> stages) {
+        for (final CompletionStage<?> stage : stages) {
+            Object value = stage.toCompletableFuture().join();
+            if (value == null) {
+                value = NULL_PLACEHOLDER;
+            }
+            map.put(stage, value);
+        }
     }
-  }
 
-  public <T> T get(CompletionStage<T> stage) {
-    final Object value = map.get(stage);
-    if (value == null) {
-      throw new IllegalArgumentException(
-              "Can not resolve values for futures that were not part of the combine");
+    public <T> T get(CompletionStage<T> stage) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (value == NULL_PLACEHOLDER) {
-      return null;
-    }
-    return (T) value;
-  }
 }
